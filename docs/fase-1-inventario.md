@@ -17,8 +17,9 @@ Rscript scripts/write_inventory_tables.R
 Transporte coletivo concentra quase todas as candidatas fortes. Mobilidade a
 pé e segurança viária dependem de fontes externas (DATASUS e Censo 2022),
 porque o PEMOB tem poucas perguntas sobre os dois temas. Logística urbana não
-tem variável quantitativa no PEMOB; as únicas candidatas são duas marcações do
-plano de mobilidade e a frota de caminhões da SENATRAN.
+tem variável quantitativa no PEMOB. As candidatas são duas marcações do plano
+de mobilidade, a inspeção veicular de caminhões (3% dos municípios em 2026) e a
+frota de caminhões da SENATRAN.
 
 | Tema | Candidatas fortes | Candidatas a examinar | Candidatas fracas |
 |---|---|---|---|
@@ -44,17 +45,20 @@ diferentes, então o valor descreve a cidade, mas não forma uma série anual.
    fase 2.
 2. **Ano de referência dos fluxos.** Passageiros, quilômetros percorridos,
    receitas, multas e viagens no horário se referem ao ano anterior à edição.
-   A edição de 2021 pergunta sobre 2020, então os saltos de passageiros (15% a
+   A edição de 2021 pergunta sobre 2020, então os saltos de passageiros (14% a
    32% dos pares) misturam a pandemia com erros de resposta.
 3. **Frota de ônibus.** A pergunta 1.5.1.A cobre só ônibus convencionais. A
    frota total soma convencionais, articulados (1.5.1.E), biarticulados
    (1.5.1.I) e micro-ônibus (1.5.1.M).
 4. **Percentuais como fração.** Viagens no horário (2.6.2.A) estão gravadas
    entre 0 e 1, com uma exceção: um valor de 98, escrito na escala de 0 a 100.
-   Os outros outliers dessa variável são cidades com pontualidade abaixo de
-   70%, que precisam de conferência caso a caso.
-5. **Marcações instáveis.** Entre 8% e 21% das respostas sim/não mudam de uma
-   edição para a seguinte. Um município que tem plano de mobilidade em um ano
+   Os outros 21 outliers vão de 1% a 77% de pontualidade. Como a maioria das
+   cidades informa perto de 93%, a regra marca qualquer valor bem abaixo disso,
+   e cada caso precisa de conferência.
+5. **Marcações instáveis.** Entre 5% e 21% das respostas sim/não mudam de uma
+   edição para a seguinte. As mais estáveis são bilhetagem eletrônica e
+   inspeção de caminhões (5%); as menos estáveis são Zona 30 (16%) e
+   estreitamento da via (21%). Um município que tem plano de mobilidade em um ano
    e não tem no seguinte indica erro de resposta mais do que mudança real.
 6. **Ciclovias e ciclofaixas.** 37 e 50 respostas continuam pendentes na
    revisão de candidatos a erro de unidade do `data-pemob`. As séries tratadas
@@ -77,8 +81,9 @@ diferentes, então o valor descreve a cidade, mas não forma uma série anual.
 - **Painel 2024–26:** municípios com valor válido nas três últimas edições.
 - **Parse:** respostas lidas como número entre todas as respostas.
 - **Zeros:** zeros entre os valores válidos.
-- **Saltos:** pares de edições consecutivas, na mesma cidade, em que o valor
-  mais que triplica ou cai a menos de um terço.
+- **Saltos:** pares de edições consecutivas da pesquisa, na mesma cidade, em
+  que o valor mais que triplica ou cai a menos de um terço. Uma edição que não
+  fez a pergunta interrompe o par.
 - **Outliers:** valores a mais de 3,5 desvios robustos da mediana da edição,
   em escala log.
 - **Trocas entre edições:** pares de edições consecutivas em que a marcação

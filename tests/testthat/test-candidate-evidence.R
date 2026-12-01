@@ -201,3 +201,62 @@ test_that("inventory compares wording from 2021 on, ignoring years in the text",
   expect_equal(inventory$evidence$wording_versions, c(2, 1))
   expect_equal(nrow(inventory$coverage), 6)
 })
+
+# Boundaries -------------------------------------------------------------------------
+
+test_that("pairs skip a survey edition in which the question was not asked", {
+  long <- long_row(1, c(2019, 2021, 2022), c("10", "1", "1"), c(10, 1, 1))
+  values <- candidate_values(long, "q", extraction = "numeric")
+
+  summary <- summarise_candidate(
+    values,
+    editions = c(2019, 2021, 2022),
+    survey_editions = 2019:2022
+  )
+
+  expect_equal(summary$n_pairs, 1)
+  expect_equal(summary$jump_share, 0)
+})
+
+test_that("a jump needs a ratio strictly above 3 or below one third", {
+  long <- dplyr::bind_rows(
+    long_row(1, c(2023, 2024), c("10", "30"), c(10, 30)),
+    long_row(2, c(2023, 2024), c("10", "31"), c(10, 31)),
+    long_row(3, c(2023, 2024), c("30", "10"), c(30, 10)),
+    long_row(4, c(2023, 2024), c("31", "10"), c(31, 10))
+  )
+  values <- candidate_values(long, "q", extraction = "numeric")
+
+  summary <- summarise_candidate(values, editions = c(2023, 2024))
+
+  expect_equal(summary$jump_share, 2 / 4)
+})
+
+test_that("outliers need a robust log z-score above 3.5", {
+  # With the two extremes added, the logs still have median 0 and an absolute
+  # deviation median of 1, so the scaled MAD is 1.4826 and z equals
+  # |log value| / 1.4826.
+  base <- exp(c(-1, -1, -1, 0, 0, 0, 1, 1, 1))
+  just_below <- exp(3.4 * 1.4826)
+  just_above <- exp(-3.6 * 1.4826)
+  values_in <- c(base, just_below, just_above)
+  long <- long_row(seq_along(values_in), 2024, "x", values_in)
+  values <- candidate_values(long, "q", extraction = "numeric")
+
+  summary <- summarise_candidate(values, editions = 2024)
+
+  expect_equal(summary$n_outliers, 1)
+})
+
+test_that("pending answers count in the parse-rate denominator", {
+  long <- dplyr::bind_rows(
+    long_row(1, 2024, "5", 5),
+    long_row(2, 2024, "17600", 17600, treatment_status = "pending")
+  )
+  values <- candidate_values(long, "q", extraction = "numeric")
+
+  summary <- summarise_candidate(values, editions = 2024)
+
+  expect_equal(summary$parse_rate, 1 / 2)
+  expect_equal(summary$n_pending, 1)
+})

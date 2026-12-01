@@ -92,17 +92,21 @@ coverage_by_edition <- function(values, editions) {
 #' One-row summary of the quality evidence for a candidate
 #'
 #' @param values Output of [candidate_values()].
-#' @param editions Editions in which the question was asked, in order. Pairs
-#'   and the recent panel use consecutive entries of this vector.
-summarise_candidate <- function(values, editions) {
+#' @param editions Editions in which the question was asked. The latest
+#'   edition and the recent panel (last three) come from this vector.
+#' @param survey_editions Every edition of the survey. Pairs join a value to
+#'   the next survey edition, so a question absent from one edition has no
+#'   pair across that gap.
+summarise_candidate <- function(values, editions, survey_editions = editions) {
   editions <- sort(as.integer(editions))
+  survey_editions <- sort(as.integer(survey_editions))
   valid <- values[values$status == "valid", , drop = FALSE]
   answered <- values$status %in% c("valid", "unparsed", "pending")
   is_flag <- identical(unique(values$extraction), "flag")
   latest <- max(editions)
   recent <- utils::tail(editions, 3)
 
-  pairs <- consecutive_pairs(valid, editions)
+  pairs <- consecutive_pairs(valid, survey_editions)
   positive_pairs <- pairs[pairs$from > 0 & pairs$to > 0, , drop = FALSE]
   ratio <- positive_pairs$to / positive_pairs$from
 
@@ -199,6 +203,7 @@ safe_share <- function(numerator, denominator) {
 #'   row per candidate and edition).
 build_candidate_inventory <- function(candidates, long, codebook) {
   codebook <- codebook[codebook$level == "municipal", , drop = FALSE]
+  survey_editions <- sort(unique(as.integer(codebook$year)))
   results <- purrr::pmap(
     candidates[c("candidate_id", "source_code", "extraction", "pattern")],
     \(candidate_id, source_code, extraction, pattern) {
@@ -220,7 +225,7 @@ build_candidate_inventory <- function(candidates, long, codebook) {
         extraction,
         if (is.na(pattern)) NULL else pattern
       )
-      evidence <- summarise_candidate(values, editions) |>
+      evidence <- summarise_candidate(values, editions, survey_editions) |>
         dplyr::mutate(
           candidate_id = candidate_id,
           editions = paste(editions, collapse = ";"),

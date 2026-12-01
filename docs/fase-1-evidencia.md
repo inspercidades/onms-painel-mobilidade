@@ -16,7 +16,7 @@ Gerado por `scripts/write_inventory_tables.R` a partir de
 | Ônibus de piso baixo | 1.5.1.C | 25 | 25 | 4 | 100% | 41% | 11% | 0 |
 | Idade média da frota de ônibus | 2.3.1.A | 58 | 58 | 20 | 99% | 0% | 1% | 6 |
 | Ônibus elétricos na frota | 7.1.1.B | 20 | 16 | 9 | 100% | 39% | 22% | 6 |
-| Quilômetros percorridos por ônibus | 1.7.1.A | 64 | 64 | 19 | 99% | 0% | 19% | 12 |
+| Quilômetros percorridos por ônibus | 1.7.1.A | 64 | 64 | 19 | 99% | 0% | 20% | 12 |
 | Passageiros de ônibus pagantes comuns | 3.4.1.A | 53 | 53 | 21 | 99% | 0% | 32% | 4 |
 | Passageiros de ônibus com vale-transporte | 3.4.1.B | 48 | 48 | 18 | 99% | 1% | 14% | 13 |
 | Passageiros de ônibus estudantes | 3.4.1.C | 49 | 49 | 20 | 99% | 1% | 31% | 13 |
@@ -25,7 +25,7 @@ Gerado por `scripts/write_inventory_tables.R` a partir de
 | Passageiros equivalentes de ônibus | 3.4.1.F | 48 | 48 | 16 | 99% | 1% | 19% | 10 |
 | Velocidade média do ônibus em tráfego misto | 2.1.2 | 72 | 72 | 28 | 100% | 1% | 1% | 12 |
 | Velocidade média do ônibus em faixas exclusivas | 2.1.1.C | 42 | 42 | 18 | 100% | 18% | 1% | 5 |
-| Viagens de ônibus no horário programado | 2.6.2.A | 57 | 57 | 23 | 99% | 1% | 2% | 22 |
+| Viagens de ônibus no horário programado | 2.6.2.A | 57 | 57 | 23 | 99% | 1% | 1% | 22 |
 | Viagens de ônibus incompletas | 2.6.2.I | 59 | 55 | 23 | 100% | 12% | 24% | 3 |
 | Extensão de faixas exclusivas de ônibus | 1.6.1.F | 48 | 41 | 19 | 99% | 20% | 12% | 0 |
 | Extensão de corredores de ônibus | 1.6.1.E | 35 | 26 | 15 | 99% | 34% | 11% | 1 |
@@ -52,9 +52,9 @@ Gerado por `scripts/write_inventory_tables.R` a partir de
 
 | Candidata | Código | Cidades 2026 | Com valor > 0 | Painel 2024–26 | Parse | Zeros | Saltos | Outliers |
 |---|---|---|---|---|---|---|---|---|
-| Extensão de vias exclusivas de pedestres | 1.6.1.A | 54 | 50 | 21 | 99% | 19% | 21% | 9 |
+| Extensão de vias exclusivas de pedestres | 1.6.1.A | 54 | 50 | 21 | 99% | 19% | 20% | 9 |
 | Extensão de vias temporárias de pedestres | 1.6.1.B | 36 | 29 | 8 | 99% | 41% | 15% | 3 |
-| Extensão de calçadas | 1.6.1.C | 31 | 29 | 2 | 90% | 17% | 23% | 4 |
+| Extensão de calçadas | 1.6.1.C | 31 | 29 | 2 | 90% | 17% | 22% | 4 |
 | Viagens a pé (pesquisa OD) | 4.7.1.G | 26 | 24 | 10 | 100% | 11% | 0% | 13 |
 
 ## Bicicleta
