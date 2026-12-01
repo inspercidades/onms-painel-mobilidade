@@ -1,0 +1,16 @@
+candidate_id,theme,label,source,dataset,role,frequency,to_verify
+population,contexto,População residente,IBGE,Estimativas da população (SIDRA) e Censo 2022,denominador,anual,Tabela SIDRA e data de referência de cada ano; quebra entre estimativas e Censo 2022.
+population_adult,contexto,População de 18 anos ou mais,IBGE,Censo 2022 por idade (SIDRA),denominador,decenal,Estimativas anuais não abrem idade por município; decidir se 2022 serve de base fixa.
+gdp,contexto,PIB municipal,IBGE,PIB dos Municípios (SIDRA),variável,anual,Defasagem de cerca de dois anos; deflator para valores reais.
+gdp_per_capita,contexto,PIB per capita,IBGE,PIB dos Municípios (SIDRA),variável,anual,Mesma defasagem do PIB.
+urban_area,contexto,Área urbanizada,IBGE ou MapBiomas,Áreas Urbanizadas do Brasil (IBGE) ou cobertura urbana (MapBiomas),denominador,irregular (IBGE) ou anual (MapBiomas),Escolher a fonte; o IBGE tem poucas edições.
+fleet_cars,contexto,Frota de automóveis,SENATRAN,Frota de veículos por município e tipo,variável,mensal,Formato dos arquivos e série histórica disponível.
+fleet_motorcycles,contexto,Frota de motocicletas e motonetas,SENATRAN,Frota de veículos por município e tipo,variável,mensal,Idem.
+fleet_trucks,logistica,Frota de caminhões e caminhões-trator,SENATRAN,Frota de veículos por município e tipo,variável,mensal,Frota registrada no município não é frota que circula nele.
+fleet_buses_registered,transporte_coletivo,Frota registrada de ônibus e micro-ônibus,SENATRAN,Frota de veículos por município e tipo,validação,mensal,Comparar com 1.5.1.A e 1.5.1.M do PEMOB; inclui fretamento e escolares.
+road_deaths,seguranca_viaria,Óbitos em sinistros de trânsito,DATASUS,SIM (CID-10 V01–V89),variável,anual,Município de residência ou de ocorrência; dados preliminares e finais.
+road_deaths_pedestrians,a_pe,Óbitos de pedestres,DATASUS,SIM (CID-10 V01–V09),variável,anual,Idem; códigos mal especificados (V87–V89) reduzem a precisão por modo.
+road_deaths_cyclists,bicicleta,Óbitos de ciclistas,DATASUS,SIM (CID-10 V10–V19),variável,anual,Idem.
+road_deaths_motorcyclists,seguranca_viaria,Óbitos de motociclistas,DATASUS,SIM (CID-10 V20–V29),variável,anual,Idem.
+cycle_network_osm,bicicleta,Extensão da rede cicloviária mapeada,CicloMapa (ITDP e UCB),OpenStreetMap,validação,contínua,Comparar com 1.6.1.G e 1.6.1.H; cobertura do OSM varia por cidade.
+sidewalk_census,a_pe,Domicílios com calçada no entorno,IBGE,Censo 2022 (características urbanísticas do entorno),variável,decenal,Confirmar publicação dos resultados municipais.

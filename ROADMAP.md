@@ -29,6 +29,10 @@ O primeiro resultado é uma lista aprovada de variáveis e indicadores.
 | 2026-12-01 | A versão 1 usa população, PIB per capita, óbitos no trânsito (DATASUS) e frota de veículos (SENATRAN) como fontes externas. |
 | 2026-12-01 | Este repositório produz o painel inteiro. O `data-pemob` continua como fonte do PEMOB e é lido por uma cópia fixa com manifest. |
 | 2026-12-01 | O nome atual do dashboard continua por enquanto. |
+| 2026-12-01 | Os trilhos entram como candidatas, limitados à extensão da rede e às estações. |
+| 2026-12-01 | Logística urbana continua no painel, com as candidatas disponíveis, até haver fonte melhor. |
+| 2026-12-01 | Plano de mobilidade, conselho e fundo formam um bloco transversal, fora dos cinco temas. |
+| 2026-12-01 | O parser do `data-pemob` passa a ler os números de 2025 gravados em formato americano antes da fase 2. |
 
 ## Fases
 
@@ -48,6 +52,10 @@ proporção de zeros, saltos entre edições, mudanças de redação, unidade e
 outliers. Registrar os temas sem dados, como logística urbana, que não tem
 pergunta sobre carga no PEMOB.
 
+- [x] Inventário com a evidência de cada candidata
+  ([docs/fase-1-inventario.md](docs/fase-1-inventario.md)).
+- [ ] Corrigir no `data-pemob` os números de 2025 em formato americano e
+  atualizar a cópia fixa.
 - [ ] ✋ Revisar a lista de candidatas.
 
 ### Fase 2. Regra de precisão para variáveis
@@ -87,9 +95,7 @@ entrega ao Lucas Tavares, que integra o painel ao portal.
 
 1. A paleta vermelha do manual cobre segurança viária e bicicleta. Uma das
    duas precisa de outra paleta.
-2. Logística urbana não tem pergunta no PEMOB. O tema pode entrar como lacuna
-   declarada ou esperar uma fonte melhor.
-3. A versão 1 cobre só municípios. Regiões metropolitanas entram depois, se
+2. A versão 1 cobre só municípios. Regiões metropolitanas entram depois, se
    tiverem indicadores que passem na regra de precisão.
 
 ## Nomes propostos
