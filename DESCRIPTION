@@ -1,0 +1,15 @@
+Type: project
+Title: ONMS mobility dashboard data
+Description: Packages needed to build the variables and indicators of the
+    ONMS mobility dashboard and to run the tests.
+Depends:
+    R (>= 4.5)
+Imports:
+    cli,
+    dplyr,
+    here,
+    purrr,
+    readr,
+    testthat,
+    tidyr,
+    withr
