@@ -10,3 +10,7 @@
 # Environment
 .Renviron
 .env
+
+# Generated portal JSON and Python bytecode
+/data/portal/v1/pemob_*.json
+__pycache__/

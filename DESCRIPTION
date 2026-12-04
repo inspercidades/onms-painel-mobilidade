@@ -7,10 +7,13 @@ Depends:
 Imports:
     cli,
     dplyr,
+    glue,
     here,
+    jsonlite,
     purrr,
     stringr,
     readr,
     testthat,
+    tibble,
     tidyr,
     withr
