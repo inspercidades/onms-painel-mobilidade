@@ -22,10 +22,12 @@ Defina `LANG=en_US.UTF-8` e `LC_ALL=en_US.UTF-8` ao rodar os scripts R.
 ## Dados do PEMOB
 
 O script de importação baixa os arquivos da [pré-release `draft-2026-12-04`][release]
-do `data-pemob` e confere os MD5 dos cinco arquivos do rascunho do Dataverse.
-O [manifesto local](data-raw/pemob/manifest.csv) registra o nome do arquivo,
-a tag, o nome do asset na release, o número de linhas e o MD5. Para atualizar
-a base, troque a tag em `scripts/import_pemob.R` e rode o script novamente.
+do `data-pemob` e confere cada arquivo com o MD5 fixado em
+`scripts/import_pemob.R` antes de gravar. Se uma gravação falhar, a cópia
+anterior é restaurada. O [manifesto local](data-raw/pemob/manifest.csv)
+registra o nome do arquivo, a tag, o nome do asset na release, o número de
+linhas e o MD5. Para atualizar a base, troque a tag e os MD5 em
+`scripts/import_pemob.R` e rode o script novamente.
 
 ## Revisão de indicadores e exportação para o portal
 

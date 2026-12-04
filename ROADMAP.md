@@ -42,7 +42,7 @@ Cada ✋ marca uma aprovação de Vinicius antes da fase seguinte.
 
 - [x] Criar o repositório com `renv`, testes e documentação.
 - [x] Importar os arquivos do PEMOB de uma release fixa do `data-pemob` e
-  conferir os MD5 do rascunho do Dataverse (`scripts/import_pemob.R`).
+  conferir cada arquivo com um MD5 fixado (`scripts/import_pemob.R`).
 - [x] Trazer a [planilha de revisão](review/dashboard/README.md) e a
   exportação do portal para as edições de 2025 e 2026
   (`R/build_pemob_portal.R`).
@@ -57,7 +57,7 @@ pergunta sobre carga no PEMOB.
 
 - [x] Inventário com a evidência de cada candidata
   ([docs/fase-1-inventario.md](docs/fase-1-inventario.md)).
-- [ ] Corrigir no `data-pemob` os números de 2025 em formato americano e
+- [x] Corrigir no `data-pemob` os números de 2025 em formato americano e
   atualizar a cópia fixa.
 - [ ] ✋ Revisar a lista de candidatas.
 
