@@ -1,0 +1,59 @@
+candidate_id,theme,label,source_code,extraction,pattern,unit,note
+bus_fare,transporte_coletivo,Tarifa do ônibus,3.1.1.A,numeric,,R$,Série tratada no data-pemob reconstrói anos sem resposta a partir de 3.1.1.B e 3.1.1.C.
+bus_fleet,transporte_coletivo,Frota de ônibus,1.5.1.A,numeric,,veículos,Verificar se inclui articulados e biarticulados.
+articulated_bus_fleet,transporte_coletivo,Frota de ônibus articulados,1.5.1.E,numeric,,veículos,
+minibus_fleet,transporte_coletivo,Frota de micro-ônibus,1.5.1.M,numeric,,veículos,
+bus_fleet_lift,transporte_coletivo,Ônibus com plataforma elevatória,1.5.1.D,numeric,,veículos,Acessibilidade; numerador de uma parcela da frota.
+bus_fleet_low_floor,transporte_coletivo,Ônibus de piso baixo,1.5.1.C,numeric,,veículos,Acessibilidade; numerador de uma parcela da frota.
+bus_fleet_age,transporte_coletivo,Idade média da frota de ônibus,2.3.1.A,numeric,,anos,
+bus_fleet_electric_share,transporte_coletivo,Ônibus elétricos na frota,7.1.1.B,numeric,,%,
+bus_km,transporte_coletivo,Quilômetros percorridos por ônibus,1.7.1.A,numeric,,km/ano,Verificar período de referência (ano ou mês).
+bus_passengers_regular,transporte_coletivo,Passageiros de ônibus pagantes comuns,3.4.1.A,numeric,,passageiros/ano,
+bus_passengers_vt,transporte_coletivo,Passageiros de ônibus com vale-transporte,3.4.1.B,numeric,,passageiros/ano,
+bus_passengers_student,transporte_coletivo,Passageiros de ônibus estudantes,3.4.1.C,numeric,,passageiros/ano,
+bus_passengers_integration,transporte_coletivo,Passageiros de ônibus em integração,3.4.1.D,numeric,,passageiros/ano,
+bus_passengers_free,transporte_coletivo,Passageiros de ônibus com gratuidade,3.4.1.E,numeric,,passageiros/ano,
+bus_passengers_equivalent,transporte_coletivo,Passageiros equivalentes de ônibus,3.4.1.F,numeric,,passageiros/ano,
+bus_speed_mixed,transporte_coletivo,Velocidade média do ônibus em tráfego misto,2.1.2,numeric,,km/h,
+bus_speed_lanes,transporte_coletivo,Velocidade média do ônibus em faixas exclusivas,2.1.1.C,numeric,,km/h,
+bus_on_time_share,transporte_coletivo,Viagens de ônibus no horário programado,2.6.2.A,numeric,,%,
+bus_incomplete_share,transporte_coletivo,Viagens de ônibus incompletas,2.6.2.I,numeric,,%,
+bus_lanes_km,transporte_coletivo,Extensão de faixas exclusivas de ônibus,1.6.1.F,numeric,,km,
+bus_corridors_km,transporte_coletivo,Extensão de corredores de ônibus,1.6.1.E,numeric,,km,
+brt_km,transporte_coletivo,Extensão de vias exclusivas de BRT,1.6.1.D,numeric,,km,
+bus_stops,transporte_coletivo,Pontos de embarque,1.4.2,numeric,,pontos,
+bus_stops_shelter,transporte_coletivo,Pontos de embarque com abrigo,1.4.3,numeric,,pontos,
+bus_fare_revenue,transporte_coletivo,Receita tarifária do ônibus,3.2.1.A,numeric,,R$/ano,
+bus_subsidy_passenger,transporte_coletivo,Subsídio a passageiros do ônibus,3.2.1.B,numeric,,R$/ano,
+bus_subsidy_system,transporte_coletivo,Subsídio ao sistema de ônibus,3.2.1.C,numeric,,R$/ano,
+realtime_info,transporte_coletivo,Informação em tempo real aos usuários,13.1.1,flag,Informação em tempo real,sim/não,
+electronic_ticketing,transporte_coletivo,Bilhetagem eletrônica,13.1.1,flag,Bilhetagem eletrônica,sim/não,
+od_share_public_transport,transporte_coletivo,Viagens por transporte coletivo (pesquisa OD),4.7.1.I,numeric,,%,Valor da pesquisa OD; o ano de referência está em 4.7.1.A.
+pedestrian_streets_km,a_pe,Extensão de vias exclusivas de pedestres,1.6.1.A,numeric,,km,
+pedestrian_streets_temp_km,a_pe,Extensão de vias temporárias de pedestres,1.6.1.B,numeric,,km,
+sidewalks_km,a_pe,Extensão de calçadas,1.6.1.C,numeric,,km,
+od_share_walk,a_pe,Viagens a pé (pesquisa OD),4.7.1.G,numeric,,%,Valor da pesquisa OD; o ano de referência está em 4.7.1.A.
+cycle_paths_km,bicicleta,Extensão de ciclovias,1.6.1.G,numeric,,km,Série tratada no data-pemob; 87 candidatos a erro de unidade pendentes.
+cycle_lanes_km,bicicleta,Extensão de ciclofaixas,1.6.1.H,numeric,,km,Série tratada no data-pemob; candidatos a erro de unidade pendentes.
+shared_bikes,bicicleta,Frota de bicicletas compartilhadas,1.5.1.AC,numeric,,bicicletas,
+od_share_bike,bicicleta,Viagens de bicicleta (pesquisa OD),4.7.1.H,numeric,,%,Valor da pesquisa OD; o ano de referência está em 4.7.1.A.
+mobility_plan_freight,logistica,Plano de mobilidade trata do transporte de carga,4.6.1,flag,transporte de carga,sim/não,Só para municípios com plano de mobilidade.
+mobility_plan_restricted_areas,logistica,Plano de mobilidade trata de áreas e horários de circulação restrita,4.6.1,flag,circulação restrita,sim/não,Só para municípios com plano de mobilidade.
+truck_inspection,logistica,Inspeção veicular ambiental de caminhões,7.3.1,flag,^Caminhão$,sim/não,
+zone_30,seguranca_viaria,Zona 30,9.1.1,flag,Zona 30,sim/não,
+traffic_calming_physical,seguranca_viaria,Dispositivos físicos de redução de velocidade,9.1.1,flag,Dispositivos físicos,sim/não,
+traffic_calming_geometry,seguranca_viaria,Estreitamento ou mudança de alinhamento da via,9.1.1,flag,geometria da via,sim/não,
+speed_cameras,seguranca_viaria,Equipamentos de fiscalização de velocidade,9.1.3,numeric,,equipamentos,
+traffic_agents,seguranca_viaria,Agentes de trânsito em exercício,9.1.2,numeric,,pessoas,
+traffic_fines_revenue,seguranca_viaria,Arrecadação com multas de trânsito,9.1.4,numeric,,R$/ano,
+mobility_plan,transversal,Plano de mobilidade urbana,4.4.1,flag,^Sim$,sim/não,
+mobility_plan_year,transversal,Ano do plano de mobilidade,4.4.2,numeric,,ano,
+mobility_council,transversal,Conselho municipal de mobilidade,8.1.1,flag,^Sim$,sim/não,
+mobility_fund,transversal,Fundo municipal de transporte,12.2.1,flag,^Sim$,sim/não,Código 12.1.1 em 2025 no questionário original; o data-pemob já harmoniza.
+od_survey,transversal,Pesquisa origem-destino realizada,4.7.1,flag,^Sim$,sim/não,
+metro_km,transporte_coletivo,Extensão da rede de metrô,1.6.1.I,numeric,,km,Cobertura cresce de 6 para 17 municípios em 2025; verificar se as novas respostas são zeros.
+train_km,transporte_coletivo,Extensão da rede de trem,1.6.1.J,numeric,,km,
+light_rail_km,transporte_coletivo,Extensão da rede de VLT,1.6.1.K,numeric,,km,
+monorail_km,transporte_coletivo,Extensão da rede de monotrilho,1.6.1.L,numeric,,km,
+rail_stations,transporte_coletivo,Estações metroferroviárias,1.4.1.E,numeric,,estações,
+rail_stations_accessible,transporte_coletivo,Estações metroferroviárias acessíveis a pessoas com deficiência física,1.4.1.F,numeric,,estações,
