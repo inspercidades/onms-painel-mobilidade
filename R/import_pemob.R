@@ -82,33 +82,63 @@ import_pemob <- function(
   return(invisible(manifest))
 }
 
-#' Copy files into `dest`, restoring the previous state if any copy fails
-replace_files <- function(from, dest) {
+#' Publish files into `dest` as a unit
+#'
+#' Copies every file to a hidden sibling in `dest`, then renames each one into
+#' place in order, so the last file (the manifest) lands last and no target is
+#' ever half-written. If a rename fails, the previous files come back from a
+#' backup kept in `dest`. When the restore also fails, the backup stays and
+#' the error names it.
+replace_files <- function(from, dest, rename = file.rename) {
   targets <- file.path(dest, basename(from))
-  backup <- withr::local_tempdir()
+  staged <- file.path(dest, paste0(".import-", basename(from)))
+  if (!all(suppressWarnings(file.copy(from, staged, overwrite = TRUE)))) {
+    unlink(staged)
+    cli::cli_abort("Falha ao gravar a importação em {.path {dest}}.")
+  }
+
+  backup <- file.path(
+    dest,
+    paste0(".import-backup-", format(Sys.time(), "%Y%m%d-%H%M%S"))
+  )
   existed <- file.exists(targets)
   backups <- file.path(backup, basename(from))
-  if (!all(file.copy(targets[existed], backups[existed]))) {
+  saved <- dir.create(backup) &&
+    all(file.copy(targets[existed], backups[existed]))
+  if (!saved) {
+    unlink(c(staged, backup), recursive = TRUE)
     cli::cli_abort("Falha ao gravar a importação em {.path {dest}}.")
   }
 
   written <- logical(length(from))
   for (i in seq_along(from)) {
-    written[[i]] <- isTRUE(suppressWarnings(
-      file.copy(from[[i]], targets[[i]], overwrite = TRUE)
-    ))
+    written[[i]] <- isTRUE(rename(staged[[i]], targets[[i]]))
     if (!written[[i]]) {
       break
     }
   }
+  unlink(staged)
   if (all(written)) {
+    unlink(backup, recursive = TRUE)
     return(invisible(TRUE))
   }
 
-  restore <- written & existed
-  file.copy(backups[restore], targets[restore], overwrite = TRUE)
-  unlink(targets[written & !existed])
-  cli::cli_abort("Falha ao gravar a importação em {.path {dest}}.")
+  restore <- which(written & existed)
+  restored <- vapply(
+    restore,
+    function(k) isTRUE(rename(backups[[k]], targets[[k]])),
+    logical(1)
+  )
+  removed <- unlink(targets[written & !existed]) == 0L
+  if (all(restored) && removed) {
+    unlink(backup, recursive = TRUE)
+    cli::cli_abort("Falha ao gravar a importação em {.path {dest}}.")
+  }
+  cli::cli_abort(c(
+    "Falha ao gravar a importação em {.path {dest}}.",
+    "x" = "Não foi possível restaurar a cópia anterior.",
+    "i" = "O backup dos arquivos anteriores está em {.path {backup}}."
+  ))
 }
 
 download_pemob_asset <- function(url, destfile) {

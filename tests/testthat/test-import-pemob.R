@@ -82,20 +82,85 @@ test_that("a missing asset leaves the destination untouched", {
   expect_length(list.files(dest), 0)
 })
 
-test_that("a failed write restores every destination file", {
+test_that("a failed staging copy leaves the destination untouched", {
   skip_on_os("windows")
   release <- local_release()
   dest <- withr::local_tempdir()
   writeLines("old draft", file.path(dest, "municipal_long.csv"))
-  writeLines("old extra", file.path(dest, "extra.csv"))
   writeLines("old manifest", file.path(dest, "manifest.csv"))
-  Sys.chmod(file.path(dest, "extra.csv"), "0444")
-  withr::defer(Sys.chmod(file.path(dest, "extra.csv"), "0644"))
   before <- snapshot_dir(dest)
+  Sys.chmod(dest, "0555")
+  withr::defer(Sys.chmod(dest, "0755"))
 
   expect_error(
     import_pemob(release$pinned, dest, download = release$download),
     "gravar"
   )
+  Sys.chmod(dest, "0755")
   expect_identical(snapshot_dir(dest), before)
+})
+
+local_publish <- function(env = parent.frame()) {
+  src <- withr::local_tempdir(.local_envir = env)
+  dest <- withr::local_tempdir(.local_envir = env)
+  writeLines("new a", file.path(src, "a.csv"))
+  writeLines("new b", file.path(src, "b.csv"))
+  writeLines("new manifest", file.path(src, "manifest.csv"))
+  writeLines("old a", file.path(dest, "a.csv"))
+  writeLines("old manifest", file.path(dest, "manifest.csv"))
+  return(list(
+    from = file.path(src, c("a.csv", "b.csv", "manifest.csv")),
+    dest = dest
+  ))
+}
+
+# Fails publish renames after the first `fail_after` calls, and optionally
+# every restore rename.
+failing_rename <- function(fail_after, fail_restore = FALSE) {
+  calls <- 0L
+  function(from, to) {
+    calls <<- calls + 1L
+    restoring <- grepl("[.]import-backup", from)
+    if ((!restoring && calls > fail_after) || (restoring && fail_restore)) {
+      return(FALSE)
+    }
+    return(file.rename(from, to))
+  }
+}
+
+test_that("a failed rename restores every file and leaves nothing behind", {
+  pub <- local_publish()
+  before <- snapshot_dir(pub$dest)
+
+  expect_error(
+    replace_files(pub$from, pub$dest, rename = failing_rename(1L)),
+    "gravar"
+  )
+  expect_identical(snapshot_dir(pub$dest), before)
+  expect_identical(
+    list.files(pub$dest, all.files = TRUE, no.. = TRUE),
+    names(before)
+  )
+})
+
+test_that("a failed restore keeps the backup and names it", {
+  pub <- local_publish()
+
+  expect_error(
+    replace_files(
+      pub$from,
+      pub$dest,
+      rename = failing_rename(1L, fail_restore = TRUE)
+    ),
+    "backup"
+  )
+  backup <- list.files(
+    pub$dest,
+    pattern = "^[.]import-backup",
+    all.files = TRUE,
+    full.names = TRUE
+  )
+  expect_length(backup, 1L)
+  expect_identical(readLines(file.path(backup, "a.csv")), "old a")
+  expect_identical(readLines(file.path(backup, "manifest.csv")), "old manifest")
 })
