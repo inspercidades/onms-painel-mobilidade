@@ -32,9 +32,9 @@ Gerado por `scripts/write_inventory_tables.R` a partir de
 | Extensão de vias exclusivas de BRT | 1.6.1.D | 22 | 14 | 6 | 100% | 65% | 4% | 3 |
 | Pontos de embarque | 1.4.2 | 86 | 86 | 40 | 100% | 0% | 4% | 11 |
 | Pontos de embarque com abrigo | 1.4.3 | 81 | 81 | 38 | 100% | 0% | 4% | 6 |
-| Receita tarifária do ônibus | 3.2.1.A | 42 | 42 | 0 | 86% | 0% | 20% | 9 |
-| Subsídio a passageiros do ônibus | 3.2.1.B | 19 | 19 | 0 | 82% | 15% | 25% | 5 |
-| Subsídio ao sistema de ônibus | 3.2.1.C | 13 | 13 | 0 | 81% | 10% | 17% | 2 |
+| Receita tarifária do ônibus | 3.2.1.A | 42 | 42 | 13 | 99% | 0% | 20% | 9 |
+| Subsídio a passageiros do ônibus | 3.2.1.B | 19 | 19 | 2 | 100% | 12% | 20% | 5 |
+| Subsídio ao sistema de ônibus | 3.2.1.C | 13 | 13 | 3 | 100% | 8% | 29% | 2 |
 | Viagens por transporte coletivo (pesquisa OD) | 4.7.1.I | 26 | 25 | 10 | 100% | 7% | 3% | 6 |
 | Extensão da rede de metrô | 1.6.1.I | 17 | 6 | 3 | 100% | 82% | 0% | 1 |
 | Extensão da rede de trem | 1.6.1.J | 23 | 14 | 5 | 100% | 63% | 9% | 3 |
@@ -54,7 +54,7 @@ Gerado por `scripts/write_inventory_tables.R` a partir de
 |---|---|---|---|---|---|---|---|---|
 | Extensão de vias exclusivas de pedestres | 1.6.1.A | 54 | 50 | 21 | 99% | 19% | 20% | 9 |
 | Extensão de vias temporárias de pedestres | 1.6.1.B | 36 | 29 | 8 | 99% | 41% | 15% | 3 |
-| Extensão de calçadas | 1.6.1.C | 31 | 29 | 2 | 90% | 17% | 22% | 4 |
+| Extensão de calçadas | 1.6.1.C | 31 | 29 | 10 | 99% | 15% | 16% | 5 |
 | Viagens a pé (pesquisa OD) | 4.7.1.G | 26 | 24 | 10 | 100% | 11% | 0% | 13 |
 
 ## Bicicleta
@@ -80,7 +80,7 @@ Gerado por `scripts/write_inventory_tables.R` a partir de
 |---|---|---|---|---|---|---|---|---|
 | Equipamentos de fiscalização de velocidade | 9.1.3 | 65 | 65 | 30 | 97% | 9% | 9% | 8 |
 | Agentes de trânsito em exercício | 9.1.2 | 81 | 81 | 38 | 100% | 0% | 4% | 2 |
-| Arrecadação com multas de trânsito | 9.1.4 | 59 | 59 | 0 | 85% | 0% | 14% | 3 |
+| Arrecadação com multas de trânsito | 9.1.4 | 59 | 59 | 22 | 100% | 0% | 11% | 3 |
 
 | Candidata | Código | Cidades 2026 | Painel 2024–26 | Sim em 2026 | Trocas entre edições |
 |---|---|---|---|---|---|

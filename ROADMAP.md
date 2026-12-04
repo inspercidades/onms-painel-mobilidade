@@ -1,6 +1,6 @@
 # Roadmap do painel de mobilidade do ONMS
 
-Atualizado em 1 de dezembro de 2026. Este arquivo é a fonte única de
+Atualizado em 4 de dezembro de 2026. Este arquivo é a fonte única de
 prioridades e status do painel.
 
 ## Objetivo
@@ -41,8 +41,11 @@ Cada ✋ marca uma aprovação de Vinicius antes da fase seguinte.
 ### Fase 0. Estrutura do repositório
 
 - [x] Criar o repositório com `renv`, testes e documentação.
-- [x] Copiar os arquivos do PEMOB de um commit fixo do `data-pemob`, com
-  manifest (`scripts/import_pemob.R`).
+- [x] Importar os arquivos do PEMOB de uma release fixa do `data-pemob` e
+  conferir cada arquivo com um MD5 fixado (`scripts/import_pemob.R`).
+- [x] Trazer a [planilha de revisão](review/dashboard/README.md) e a
+  exportação do portal para as edições de 2025 e 2026
+  (`R/build_pemob_portal.R`).
 
 ### Fase 1. Inventário de candidatas
 
@@ -54,7 +57,7 @@ pergunta sobre carga no PEMOB.
 
 - [x] Inventário com a evidência de cada candidata
   ([docs/fase-1-inventario.md](docs/fase-1-inventario.md)).
-- [ ] Corrigir no `data-pemob` os números de 2025 em formato americano e
+- [x] Corrigir no `data-pemob` os números de 2025 em formato americano e
   atualizar a cópia fixa.
 - [ ] ✋ Revisar a lista de candidatas.
 

@@ -1,82 +1,168 @@
-# Import PEMOB files from data-pemob --------------------------------------
+# Import PEMOB release assets -----------------------------------------------
 
-#' Copy files from a data-pemob checkout as they were at one commit
+#' Copy pinned assets from a data-pemob release
 #'
-#' Reads each file with `git show <commit>:<path>`, so the copy ignores later
-#' commits and uncommitted edits in the source checkout, and keeps the bytes
-#' unchanged. Writes the files and a `manifest.csv` with the source path,
-#' commit, row count and md5 of each copy. Nothing is written when a file or
-#' the commit is missing.
+#' Downloads every asset to a staging folder and checks each one against the
+#' MD5 pinned in this repository before touching `dest`. If any write fails,
+#' the previous files in `dest` are restored, so the folder never mixes
+#' releases.
 #'
-#' @param source_dir Path to a local clone of data-pemob.
-#' @param commit Commit SHA or ref to copy from. The manifest records the
-#'   full SHA.
-#' @param paths Character vector of CSV paths relative to the source root.
+#' @param assets Named character vector: asset file name -> expected MD5.
 #' @param dest Destination directory.
-#' @return The manifest, invisibly.
-import_pemob <- function(source_dir, commit, paths, dest) {
-  commit <- resolve_commit(source_dir, commit)
-  for (path in paths) {
-    check_exists_at_commit(source_dir, commit, path)
+#' @param release_tag data-pemob release tag.
+#' @param download Function `(url, destfile)` returning `TRUE` on success.
+#' @return The written manifest, invisibly.
+import_pemob <- function(
+  assets,
+  dest,
+  release_tag = "draft-2026-12-04",
+  download = download_pemob_asset
+) {
+  files <- names(assets)
+  if (
+    length(assets) == 0L ||
+      is.null(files) ||
+      anyNA(files) ||
+      anyDuplicated(files) ||
+      any(!grepl("^[A-Za-z0-9_-]+[.]csv$", files)) ||
+      "manifest.csv" %in% files
+  ) {
+    cli::cli_abort("Informe nomes distintos de arquivos CSV em {.arg assets}.")
+  }
+  if (length(release_tag) != 1L || !grepl("^[A-Za-z0-9._-]+$", release_tag)) {
+    cli::cli_abort("Informe uma tag válida em {.arg release_tag}.")
+  }
+  unpinned <- files[is.na(assets) | !grepl("^[[:xdigit:]]{32}$", assets)]
+  if (length(unpinned) > 0L) {
+    cli::cli_abort("Falta um MD5 fixado para {.file {unpinned}}.")
   }
 
-  dir.create(dest, recursive = TRUE, showWarnings = FALSE)
-  files <- basename(paths)
-  targets <- file.path(dest, files)
-  for (i in seq_along(paths)) {
-    system2(
-      "git",
-      c("-C", shQuote(source_dir), "show", paste0(commit, ":", paths[[i]])),
-      stdout = targets[[i]]
+  # Download and verify everything before writing --------------------------
+  base_url <- paste0(
+    "https://github.com/inspercidades/data-pemob/releases/download/",
+    release_tag,
+    "/"
+  )
+  staging <- withr::local_tempdir()
+  paths <- file.path(staging, files)
+  for (i in seq_along(files)) {
+    ok <- download(paste0(base_url, files[[i]]), paths[[i]])
+    if (!isTRUE(ok) || !file.exists(paths[[i]])) {
+      cli::cli_abort(
+        "Falha ao baixar {.file {files[[i]]}} da release {.val {release_tag}}."
+      )
+    }
+  }
+  md5 <- unname(tools::md5sum(paths))
+  mismatched <- files[md5 != tolower(unname(assets))]
+  if (length(mismatched) > 0L) {
+    cli::cli_abort(
+      "MD5 divergente para {.file {mismatched}} na release {.val {release_tag}}."
     )
   }
 
   manifest <- data.frame(
     file = files,
-    source_path = paths,
-    source_commit = commit,
-    rows = vapply(targets, count_csv_rows, integer(1), USE.NAMES = FALSE),
-    md5 = unname(tools::md5sum(targets))
+    release_tag = release_tag,
+    asset = files,
+    rows = vapply(paths, count_csv_rows, integer(1), USE.NAMES = FALSE),
+    md5 = md5
   )
-  utils::write.csv(manifest, file.path(dest, "manifest.csv"), row.names = FALSE)
+  readr::write_csv(manifest, file.path(staging, "manifest.csv"))
+
+  # Publish as a unit -------------------------------------------------------
+  dir.create(dest, recursive = TRUE, showWarnings = FALSE)
+  replace_files(
+    from = file.path(staging, c(files, "manifest.csv")),
+    dest = dest
+  )
   cli::cli_alert_success(
-    "Copied {length(paths)} file{?s} from {.val {substr(commit, 1, 7)}}."
+    "Importação da release {.val {release_tag}} concluída."
   )
-  invisible(manifest)
+  return(invisible(manifest))
 }
 
-resolve_commit <- function(source_dir, commit) {
-  out <- run_git(
-    source_dir,
-    c("rev-parse", "--verify", "--quiet", paste0(commit, "^{commit}"))
-  )
-  if (!is.null(attr(out, "status")) || length(out) == 0) {
-    cli::cli_abort("Commit {.val {commit}} not found in {.path {source_dir}}.")
+#' Publish files into `dest` as a unit
+#'
+#' Copies every file to a hidden sibling in `dest`, then renames each one into
+#' place in order, so the last file (the manifest) lands last and no target is
+#' ever half-written. If a rename fails, the previous files come back from a
+#' backup kept in `dest`. When the restore also fails, the backup stays and
+#' the error names it.
+replace_files <- function(from, dest, rename = file.rename) {
+  targets <- file.path(dest, basename(from))
+  staged <- file.path(dest, paste0(".import-", basename(from)))
+  if (!all(suppressWarnings(file.copy(from, staged, overwrite = TRUE)))) {
+    unlink(staged)
+    cli::cli_abort("Falha ao gravar a importação em {.path {dest}}.")
   }
-  out
+
+  backup <- file.path(
+    dest,
+    paste0(".import-backup-", format(Sys.time(), "%Y%m%d-%H%M%S"))
+  )
+  existed <- file.exists(targets)
+  backups <- file.path(backup, basename(from))
+  saved <- dir.create(backup) &&
+    all(file.copy(targets[existed], backups[existed]))
+  if (!saved) {
+    unlink(c(staged, backup), recursive = TRUE)
+    cli::cli_abort("Falha ao gravar a importação em {.path {dest}}.")
+  }
+
+  written <- logical(length(from))
+  for (i in seq_along(from)) {
+    written[[i]] <- isTRUE(rename(staged[[i]], targets[[i]]))
+    if (!written[[i]]) {
+      break
+    }
+  }
+  unlink(staged)
+  if (all(written)) {
+    unlink(backup, recursive = TRUE)
+    return(invisible(TRUE))
+  }
+
+  restore <- which(written & existed)
+  restored <- vapply(
+    restore,
+    function(k) isTRUE(rename(backups[[k]], targets[[k]])),
+    logical(1)
+  )
+  removed <- unlink(targets[written & !existed]) == 0L
+  if (all(restored) && removed) {
+    unlink(backup, recursive = TRUE)
+    cli::cli_abort("Falha ao gravar a importação em {.path {dest}}.")
+  }
+  cli::cli_abort(c(
+    "Falha ao gravar a importação em {.path {dest}}.",
+    "x" = "Não foi possível restaurar a cópia anterior.",
+    "i" = "O backup dos arquivos anteriores está em {.path {backup}}."
+  ))
 }
 
-check_exists_at_commit <- function(source_dir, commit, path) {
-  out <- run_git(source_dir, c("cat-file", "-e", paste0(commit, ":", path)))
-  if (!is.null(attr(out, "status"))) {
-    cli::cli_abort(
-      "{.file {path}} does not exist at commit {.val {substr(commit, 1, 7)}}."
-    )
-  }
-  invisible(TRUE)
+download_pemob_asset <- function(url, destfile) {
+  status <- tryCatch(
+    suppressWarnings(utils::download.file(
+      url,
+      destfile,
+      method = "libcurl",
+      mode = "wb",
+      quiet = TRUE
+    )),
+    error = function(err) 1L
+  )
+  return(status == 0L)
 }
 
 count_csv_rows <- function(path) {
-  data <- readr::read_csv(
+  header <- readLines(path, n = 1L, warn = FALSE)
+  delim <- if (any(grepl(";", header, fixed = TRUE))) ";" else ","
+  dat <- readr::read_delim(
     path,
+    delim = delim,
     col_types = readr::cols(.default = readr::col_character()),
     progress = FALSE
   )
-  nrow(data)
-}
-
-run_git <- function(dir, args) {
-  suppressWarnings(
-    system2("git", c("-C", shQuote(dir), args), stdout = TRUE, stderr = FALSE)
-  )
+  return(nrow(dat))
 }
