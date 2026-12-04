@@ -36,13 +36,12 @@ diferentes, então o valor descreve a cidade, mas não forma uma série anual.
 
 ## Problemas encontrados
 
-1. **Valores de 2025 em formato americano.** O arquivo de 2025 grava números
-   como `4,983,766.73`. O parser do `data-pemob` manda esses valores para
-   revisão, e 204 células de 2025 ficam sem valor. Os mais afetados são
-   multas (9.1.4), receita tarifária (3.2.1.A), estacionamento (5.2.2.A) e
-   subsídios (3.2.1.B e 3.2.1.C). Por isso essas candidatas não têm nenhum
-   município no painel 2024–26. A correção cabe no `data-pemob`, antes da
-   fase 2.
+1. **Valores de 2025 em formato americano (corrigido).** O arquivo de 2025
+   grava números como `4,983,766.73`, e o parser antigo do `data-pemob`
+   deixava 204 células de 2025 sem valor. O `data-pemob` passou a ler esse
+   formato, e a release `draft-2026-12-04` já traz os valores. Com isso, a
+   cobertura de 2025 subiu em multas (9.1.4), receita tarifária (3.2.1.A),
+   subsídios (3.2.1.B e 3.2.1.C) e calçadas (1.6.1.C).
 2. **Ano de referência dos fluxos.** Passageiros, quilômetros percorridos,
    receitas, multas e viagens no horário se referem ao ano anterior à edição.
    A edição de 2021 pergunta sobre 2020, então os saltos de passageiros (14% a
