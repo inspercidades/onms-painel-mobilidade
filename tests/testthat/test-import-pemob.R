@@ -9,7 +9,7 @@ local_release <- function(env = parent.frame()) {
   download <- function(url, destfile) {
     prefix <- paste0(
       "https://github.com/inspercidades/data-pemob/releases/download/",
-      "draft-2026-12-04/"
+      "v2026.12.0/"
     )
     expect_identical(url, paste0(prefix, basename(destfile)))
     return(file.copy(file.path(dir, basename(url)), destfile))
@@ -39,7 +39,7 @@ test_that("the pinned release import preserves bytes and records provenance", {
   expect_named(manifest, c("file", "release_tag", "asset", "rows", "md5"))
   expect_identical(manifest$file, assets)
   expect_identical(manifest$asset, assets)
-  expect_identical(manifest$release_tag, rep("draft-2026-12-04", 2L))
+  expect_identical(manifest$release_tag, rep("v2026.12.0", 2L))
   expect_identical(manifest$rows, c(2L, 1L))
   expect_identical(manifest$md5, unname(tools::md5sum(file.path(dest, assets))))
 })
