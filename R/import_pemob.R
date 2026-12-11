@@ -15,7 +15,7 @@
 import_pemob <- function(
   assets,
   dest,
-  release_tag = "draft-2026-12-04",
+  release_tag = "v2026.12.0",
   download = download_pemob_asset
 ) {
   files <- names(assets)

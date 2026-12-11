@@ -21,7 +21,7 @@ Defina `LANG=en_US.UTF-8` e `LC_ALL=en_US.UTF-8` ao rodar os scripts R.
 
 ## Dados do PEMOB
 
-O script de importação baixa os arquivos da [pré-release `draft-2026-12-04`][release]
+O script de importação baixa os arquivos da [release `v2026.12.0`][release]
 do `data-pemob` e confere cada arquivo com o MD5 fixado em
 `scripts/import_pemob.R` antes de gravar. Se uma gravação falhar, a cópia
 anterior é restaurada. O [manifesto local](data-raw/pemob/manifest.csv)
@@ -38,4 +38,4 @@ Rode `Rscript R/build_pemob_portal.R` para gerar os JSON do painel e os
 arquivos TypeScript da tabela do site em `data/portal/v1/`, para 2025 e 2026.
 O Git guarda os arquivos TypeScript.
 
-[release]: https://github.com/inspercidades/data-pemob/releases/tag/draft-2026-12-04
+[release]: https://github.com/inspercidades/data-pemob/releases/tag/v2026.12.0

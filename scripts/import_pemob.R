@@ -7,7 +7,7 @@
 
 source(here::here("R", "import_pemob.R"))
 
-pemob_release <- "draft-2026-12-04"
+pemob_release <- "v2026.12.0"
 pemob_assets <- c(
   municipal_long.csv = "82d0b52ec14b2758b6bfe187f5abe720",
   metropolitan_long.csv = "74f8f228d1eb909c245871ca75eea25d",
